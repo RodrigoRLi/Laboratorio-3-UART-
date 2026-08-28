@@ -29,7 +29,7 @@ const int ledB = 19;
 #define d3  26
 #define d4  27
 #define d5  14
-#define d6  17
+#define d6  15
 #define d7  13
 #define en  23
 #define rs  18
@@ -44,6 +44,9 @@ int contadorb = 0;
 int cmax = 255;
 int cmin = 0;
 
+int antrojo = -1;
+int antverde = -1;
+int antazul = -1;
 
 
 volatile bool bandera = false;
@@ -111,6 +114,12 @@ void UARTpro(){
 //imprimimos valores en pantalla lcd
 
 void lcd1 (){
+  if (antrojo == colorled1 && antverde ==colorled2 && contadorb == antazul){
+    return;
+  }
+  antrojo = colorled1;
+  antverde = colorled2;
+  antazul = contadorb;
     lcd.setCursor(0, 0);
     lcd.print("Rojo");
     lcd.setCursor(0, 1);
@@ -141,6 +150,7 @@ void pwmnuevo(){
 }
 
 void setup(){
+
   configtimer();
   Serial.begin(115200);
   pinMode(ledR,OUTPUT);
